@@ -6,7 +6,7 @@ Solutions for ME 502 Advanced Dynamics (Gaziantep University, Prof. Dr. S. Kapuc
 
 | Section | Topic | Methods | Folder |
 |---|---|---|---|
-| [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, MATLAB animation | [`example3_cart_pendulum`](example3_cart_pendulum/) |
+| [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, state space, LQR control, MATLAB animation | [`example3_cart_pendulum`](example3_cart_pendulum/) |
 
 ---
 
@@ -78,81 +78,7 @@ $$
 
 ### 3. State-space representation
 
-A system is represented in state space by
-
-$$
-\boxed{\dot{\mathbf x} = \mathbf A\mathbf x + \mathbf B\mathbf u}\quad\text{(state equation)},
-\qquad
-\boxed{\mathbf y = \mathbf C\mathbf x + \mathbf D\mathbf u}\quad\text{(output equation)}
-$$
-
-where $\mathbf x$ is the state vector, $\mathbf u$ the input vector, $\mathbf y$ the output vector, $\mathbf A$ the system matrix, $\mathbf B$ the input matrix, $\mathbf C$ the output matrix and $\mathbf D$ the feedforward matrix.
-
-#### 3.1 Equations of motion
-
-From the Lagrange equations (section 1):
-
-$$
-(m_1+m_2)\frac{d^2x}{dt^2} + m_2 l\cos\theta\thinspace\frac{d^2\theta}{dt^2} - m_2 l\sin\theta\left(\frac{d\theta}{dt}\right)^2 + kx = F(t)
-$$
-
-$$
-m_2 l\cos\theta\thinspace\frac{d^2x}{dt^2} + m_2 l^2\frac{d^2\theta}{dt^2} + m_2 g l\sin\theta = 0
-$$
-
-#### 3.2 Selecting the state variables
-
-The system is of 4th order (two second-order equations), so 4 state variables are needed. With
-
-$$
-\frac{d^2x}{dt^2} = \frac{dv}{dt}, \qquad \frac{d^2\theta}{dt^2} = \frac{d\omega}{dt}
-$$
-
-select $x$, $v$, $\theta$ and $\omega$ as state variables, and $u = F(t)$ as the input.
-
-#### 3.3 State equations (nonlinear)
-
-Solving the two equations of motion for $dv/dt$ and $d\omega/dt$:
-
-$$
-\frac{dx}{dt} = +v
-$$
-
-$$
-\frac{dv}{dt} = \frac{-kx + m_2 l\omega^2\sin\theta + m_2 g\sin\theta\cos\theta + F(t)}{m_1 + m_2\sin^2\theta}
-$$
-
-$$
-\frac{d\theta}{dt} = +\omega
-$$
-
-$$
-\frac{d\omega}{dt} = \frac{kx\cos\theta - m_2 l\omega^2\sin\theta\cos\theta - (m_1+m_2)\thinspace g\sin\theta - F(t)\cos\theta}{l\left(m_1 + m_2\sin^2\theta\right)}
-$$
-
-#### 3.4 Linear approximation
-
-Linearized about the equilibrium $x = v = \theta = \omega = F = 0$ using $\sin\theta \approx \theta$, $\cos\theta \approx 1$, $\sin^2\theta \approx 0$, $\omega^2 \approx 0$:
-
-$$
-\frac{dx}{dt} = +v
-$$
-
-$$
-\frac{dv}{dt} = -\frac{k}{m_1}x + \frac{m_2 g}{m_1}\theta + \frac{1}{m_1}F(t)
-$$
-
-$$
-\frac{d\theta}{dt} = +\omega
-$$
-
-$$
-\frac{d\omega}{dt} = +\frac{k}{m_1 l}x - \frac{(m_1+m_2)\thinspace g}{m_1 l}\theta - \frac{1}{m_1 l}F(t)
-$$
-
-#### 3.5 Vector-matrix form
-
-State equation, $\dot{\mathbf x} = \mathbf A\mathbf x + \mathbf B u$:
+State variables $\mathbf x = [x,\ v,\ \theta,\ \omega]^T$ with $v = \dot x$, $\omega = \dot\theta$, input $u = F(t)$. The equations are linearized about the equilibrium $x = v = \theta = \omega = F = 0$ ($\sin\theta \approx \theta$, $\cos\theta \approx 1$, $\sin^2\theta \approx 0$, $\omega^2 \approx 0$):
 
 ```math
 \begin{bmatrix}\dot x\\ \dot v\\ \dot\theta\\ \dot\omega\end{bmatrix}
@@ -166,23 +92,45 @@ State equation, $\dot{\mathbf x} = \mathbf A\mathbf x + \mathbf B u$:
 \begin{bmatrix}x\\ v\\ \theta\\ \omega\end{bmatrix}
 +
 \begin{bmatrix}0\\ \dfrac{1}{m_1}\\ 0\\ -\dfrac{1}{m_1 l}\end{bmatrix}
-F(t)
-```
-
-Output equation, $\mathbf y = \mathbf C\mathbf x + \mathbf D u$, with the cart position and the pendulum angle as outputs:
-
-```math
+F(t),
+\qquad
 \begin{bmatrix}x\\ \theta\end{bmatrix}
 =
 \begin{bmatrix}1 & 0 & 0 & 0\\ 0 & 0 & 1 & 0\end{bmatrix}
 \begin{bmatrix}x\\ v\\ \theta\\ \omega\end{bmatrix}
-+
-\begin{bmatrix}0\\ 0\end{bmatrix}F(t)
 ```
 
 ---
 
-### 4. MATLAB
+### 4. Control (LQR)
+
+![LQR control of the cart and pendulum](example3_cart_pendulum/figures/lqr_control.gif)
+
+*Top: LQR moves the cart to* $x_{\text{ref}} = 0.5$ *m and stops the swing. Middle: the same system without control. Both start from* $\theta(0) = 25^\circ$.
+
+Without control the system oscillates forever (open-loop poles $\pm 6.28j$, $\pm 3.15j$). An LQR state-feedback controller is designed on the linear model of section 3 and tested on the nonlinear equations:
+
+$$
+F = -\mathbf K(\mathbf x - \mathbf x_{\text{ref}}) + k\thinspace x_{\text{ref}},
+\qquad
+\mathbf K = \texttt{lqr}(\mathbf A, \mathbf B, \mathbf Q, R)
+$$
+
+The term $k\thinspace x_{\text{ref}}$ holds the cart against the spring at the target.
+
+| | Value |
+|---|---|
+| Weights | $\mathbf Q = \mathrm{diag}(100,\ 1,\ 50,\ 1)$, $R = 0.1$ |
+| Gain | $\mathbf K = [10.99,\ 16.31,\ -18.28,\ 0.41]$ |
+| Closed-loop poles | $-2.87 \pm 6.62j$, $-1.01 \pm 2.93j$ |
+| Swing settles ($\lvert\theta\rvert < 1^\circ$) | about 3.4 s |
+| Largest force | 33.5 N |
+
+Code: [`example3_lqr.m`](example3_cart_pendulum/example3_lqr.m) (design and plots), [`example3_lqr_gif.m`](example3_cart_pendulum/example3_lqr_gif.m) (the GIF above).
+
+---
+
+### 5. MATLAB
 
 #### Parameters of simulation
 
