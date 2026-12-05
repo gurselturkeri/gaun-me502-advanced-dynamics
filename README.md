@@ -6,13 +6,13 @@ Solutions for ME 502 Advanced Dynamics (Gaziantep University, Dr. S. Kapucu). Th
 
 | Section | Topic | Methods | Folder |
 |---|---|---|---|
-| [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, MATLAB animation | [`ornek3_araba_sarkac`](ornek3_araba_sarkac/) |
+| [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, MATLAB animation | [`example3_cart_pendulum`](example3_cart_pendulum/) |
 
 The MATLAB code was tested with R2025b; the symbolic derivations need the Symbolic Math Toolbox. Change to the folder and type the file name:
 
 ```matlab
-cd ornek3_araba_sarkac
-ornek3_animasyon
+cd example3_cart_pendulum
+example3_cart_pendulum
 ```
 
 ---
@@ -21,7 +21,7 @@ ornek3_animasyon
 
 ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Dr. S. Kapucu), Example 3, slides 5–11.
 
-![Animation frame](ornek3_araba_sarkac/sekiller/animasyon_karesi.png)
+![Animation frame](example3_cart_pendulum/figures/animation_frame.png)
 
 ### Problem
 
@@ -352,7 +352,7 @@ $$
 
 ### 5. MATLAB
 
-[`ornek3_araba_sarkac/ornek3_animasyon.m`](ornek3_araba_sarkac/ornek3_animasyon.m):
+[`example3_cart_pendulum/example3_cart_pendulum.m`](example3_cart_pendulum/example3_cart_pendulum.m):
 
 1. Derives the Lagrange equations symbolically.
 2. Derives the Newton equations symbolically (the acceleration of $m_2$ from the rigid-body formula).
@@ -361,18 +361,68 @@ $$
 5. Animates the system (cart, spring, pendulum, $F$ and $T$ arrows, $x(t)$ and $\theta(t)$ plots).
 
 ```matlab
-ornek3_animasyon                      % default values
-ornek3_animasyon('F0',0,'th0',60)     % no force, release from 60°
-ornek3_animasyon('hiz',0.5)           % play at half speed
-ornek3_animasyon('kaydet',true)       % save ornek3_animasyon.avi
-s = ornek3_animasyon('goster',false); % compute only
+example3_cart_pendulum                       % default values
+example3_cart_pendulum('F0',0,'th0',60)      % no force, release from 60°
+example3_cart_pendulum('m1',5,'k',100)       % change cart mass and spring stiffness
+example3_cart_pendulum('speed',0.5)          % play at half speed
+example3_cart_pendulum('save',true)          % save example3_cart_pendulum.avi
+r = example3_cart_pendulum('show',false);    % compute only, return results
 ```
 
-Defaults: $m_1 = 2$ kg, $m_2 = 1$ kg, $l = 0.5$ m, $k = 40$ N/m, $F = 5\sin(4t)$ N, $\theta_0 = 25°$.
+#### Parameters
+
+Every parameter is given as a name–value pair, e.g. `example3_cart_pendulum('m2',2,'l',1)`. Parameters that are not given keep their default values.
+
+**Physical parameters**
+
+| Name | Symbol | Meaning | Default | Unit |
+|---|---|---|---|---|
+| `m1` | $m_1$ | cart mass | 2 | kg |
+| `m2` | $m_2$ | pendulum (bob) mass | 1 | kg |
+| `l` | $l$ | rod length (massless rod) | 0.5 | m |
+| `k` | $k$ | spring stiffness | 40 | N/m |
+| `g` | $g$ | gravitational acceleration | 9.81 | m/s² |
+
+**External force** $F(t) = F_0\sin(\omega t)$
+
+| Name | Symbol | Meaning | Default | Unit |
+|---|---|---|---|---|
+| `F0` | $F_0$ | force amplitude (0 = no force) | 5 | N |
+| `w` | $\omega$ | force frequency | 4 | rad/s |
+
+**Initial conditions and simulation** (the system starts at rest: $\dot x_0 = \dot\theta_0 = 0$)
+
+| Name | Symbol | Meaning | Default | Unit |
+|---|---|---|---|---|
+| `x0` | $x(0)$ | initial cart position | 0 | m |
+| `th0` | $\theta(0)$ | initial pendulum angle | 25 | deg |
+| `tEnd` | | simulation time | 12 | s |
+
+**Animation and output**
+
+| Name | Meaning | Default |
+|---|---|---|
+| `fps` | animation frame rate [frames/s] | 30 |
+| `speed` | playback speed factor (0.5 = half speed) | 1 |
+| `show` | show the animation window | `true` |
+| `save` | save the animation as a video | `false` |
+| `file` | video file name | `'example3_cart_pendulum.avi'` |
+
+**Returned structure** `r`
+
+| Field | Content |
+|---|---|
+| `t` | time vector [s] |
+| `x`, `xd` | cart position [m] and velocity [m/s] |
+| `th`, `thd` | pendulum angle [rad] and angular velocity [rad/s] |
+| `T` | rod force [N] |
+| `N` | normal force on the cart [N] |
+| `EOM` | symbolic equations of motion (Lagrange) |
+| `same_as_newton` | `true` if the Newton and Lagrange equations were shown to be equal |
 
 Record the video in MATLAB with a display. In `matlab -batch` mode some frames can show broken, dashed-looking lines.
 
-[`ornek3_araba_sarkac/ornek3_cozum_sayfasi.html`](ornek3_araba_sarkac/ornek3_cozum_sayfasi.html): an interactive web page of the same solution, with a simulation (opens in a browser; the page is in Turkish).
+[`example3_cart_pendulum/example3_solution_page_tr.html`](example3_cart_pendulum/example3_solution_page_tr.html): an interactive web page of the same solution, with a simulation (opens in a browser; the page is in Turkish).
 
 ### References
 
