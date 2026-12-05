@@ -14,6 +14,7 @@ function result = example3_simulation(varargin)
 %     example3_simulation('save',true)          % save example3_simulation.avi
 %       (record the video in MATLAB with a display; in 'matlab -batch' mode
 %        some frames can show broken, dashed-looking lines)
+%     example3_simulation('gif','anim.gif','fps',15)  % save the animation as a GIF
 %     r = example3_simulation('show',false);    % compute only, return results
 %     r = example3_simulation('print',true);    % also print the derivation
 
@@ -35,6 +36,7 @@ function result = example3_simulation(varargin)
     p.addParameter('save', false);  % save the animation as a video
     p.addParameter('file', 'example3_simulation.avi');
     p.addParameter('print', false); % print the derivation and comparison
+    p.addParameter('gif', '');      % GIF file name to save the animation ('' = no GIF)
     p.parse(varargin{:});
     o = p.Results;
 
@@ -75,7 +77,8 @@ function result = example3_simulation(varargin)
                     'T',Trod,'N',Nnorm,'EOM',EOM_lagrange,'same_as_newton',same);
 
 
-    if ~o.show && ~o.save, return; end
+    makeGif = ~isempty(o.gif);
+    if ~o.show && ~o.save && ~makeGif, return; end
 
     %% ============ 3) ANIMATION ============
     fig = figure('Name','Example 3: spring cart + pendulum','Color','w', ...
@@ -190,14 +193,26 @@ function result = example3_simulation(varargin)
         set(tth,'String',sprintf('{\\color[rgb]{%g %g %g}Newton %+7.3f}   {\\color[rgb]{%g %g %g}Lagrange %+7.3f}', ...
             cN, zk(i,6), cL, zk(i,8)));
 
-        if o.save
-            writeVideo(vw, getframe(fig));
+        if o.save || makeGif
+            frame = getframe(fig);
+            if o.save, writeVideo(vw, frame); end
+            if makeGif                                  % GIF: 256 colors, loops forever
+                [A, map] = rgb2ind(frame.cdata, 256);
+                if i == 1
+                    imwrite(A, map, o.gif, 'gif', 'LoopCount', Inf, 'DelayTime', 1/o.fps);
+                else
+                    imwrite(A, map, o.gif, 'gif', 'WriteMode', 'append', 'DelayTime', 1/o.fps);
+                end
+            end
         else
             drawnow;  pause(1/(o.fps*o.speed));
         end
     end
     if o.save
         close(vw);  fprintf('Video saved: %s\n', fullfile(pwd, o.file));
+    end
+    if makeGif
+        fprintf('GIF saved: %s\n', fullfile(pwd, o.gif));
     end
 end
 

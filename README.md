@@ -22,7 +22,9 @@ example3_simulation     % simulation and animation
 
 ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Dr. S. Kapucu), Example 3, slides 5–11.
 
-![Animation frame](example3_cart_pendulum/figures/animation_frame.png)
+![Animation of Example 3](example3_cart_pendulum/figures/animation.gif)
+
+*Simulation with the default parameters (first 10 s). Bottom: $\ddot x$ and $\ddot\theta$ from the Newton equations (blue) and the Lagrange equations (orange, dashed) lie on top of each other.*
 
 ### Problem
 
@@ -395,6 +397,7 @@ example3_simulation('speed',0.5)          % play at half speed
 example3_simulation('save',true)          % save example3_simulation.avi
 r = example3_simulation('show',false);    % compute only, return results
 r = example3_simulation('print',true);    % also print the derivation
+example3_simulation('gif','anim.gif','fps',15)  % save the animation as a GIF
 ```
 
 The two curves lie exactly on top of each other: the Lagrange $\theta$ equation is the Newton one multiplied by $m_2 l$, and multiplying an equation by a nonzero constant does not change the $\ddot x$, $\ddot\theta$ solved from it.
@@ -438,6 +441,7 @@ Every parameter is given as a name–value pair, e.g. `example3_simulation('m2',
 | `save` | save the animation as a video | `false` |
 | `file` | video file name | `'example3_simulation.avi'` |
 | `print` | also print the derivation and comparison | `false` |
+| `gif` | GIF file name to save the animation (`''` = no GIF) | `''` |
 
 **Returned structure** `r`
 
