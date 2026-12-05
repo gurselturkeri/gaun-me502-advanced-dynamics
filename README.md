@@ -48,7 +48,7 @@ $$
 \vec r_2 = (x + l\sin\theta)\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath \qquad\text{(pendulum bob)}
 $$
 
-The vector from the pin to $m_2$ is $\vec r_{2/pin} = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$. Because the angle is measured from the vertical, the horizontal component uses $\sin$ and the vertical component uses $\cos$. The vertical component is negative because $m_2$ is below the pin.
+The vector from the pin to $m_2$ is $\vec r_{2/\text{pin}} = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$. Because the angle is measured from the vertical, the horizontal component uses $\sin$ and the vertical component uses $\cos$. The vertical component is negative because $m_2$ is below the pin.
 
 #### 1.2 Velocities (chain rule)
 
@@ -104,7 +104,7 @@ $$
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial\dot x} - \frac{\partial L}{\partial x} = Q_x
-\thickspace\Rightarrow\thickspace
+\quad\Rightarrow\quad
 \boxed{(m_1+m_2)\ddot x + m_2 l\ddot\theta\cos\theta - m_2 l\dot\theta^2\sin\theta + kx = F}
 $$
 
@@ -140,7 +140,10 @@ $$
 #### 2.2 Acceleration of $m_2$ (rigid-body formula)
 
 Lecture notes *Dynamics of Rigid Body Kinematics*, slide 13:
-$\vec a = \vec a_o + \dot{\vec\omega}\times\vec r + \vec\omega\times(\vec\omega\times\vec r)$.
+
+$$
+\vec a = \vec a_o + \dot{\vec\omega}\times\vec r + \vec\omega\times(\vec\omega\times\vec r)
+$$
 
 Here $\vec a_o = \ddot x\thinspace\hat\imath$ (the pin), $\vec\omega = \dot\theta\thinspace\hat k$, $\dot{\vec\omega} = \ddot\theta\thinspace\hat k$, and $\vec r = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$ (from the pin to $m_2$).
 
@@ -160,8 +163,8 @@ $$
 Sum:
 
 $$
-\vec a_2 = \left(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta\right)\hat\imath
-\quad + \left(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta\right)\hat\jmath
+\vec a_2 = \left(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta\right)\hat\imath +
+\left(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta\right)\hat\jmath
 $$
 
 Check: differentiating $\vec v_2$ with respect to time gives the same result.
@@ -229,7 +232,7 @@ $$
 
 $$
 \underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
-\quad\xrightarrow{\thickspace\times\thinspace m_2 l\thickspace}\quad
+\qquad\overset{\times\thinspace m_2 l}{\longrightarrow}\qquad
 \underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
 $$
 
@@ -243,7 +246,7 @@ $$
 
 $$
 \underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
-\quad\xrightarrow{\thickspace\div\thinspace m_2 l\thickspace}\quad
+\qquad\overset{\div\thinspace m_2 l}{\longrightarrow}\qquad
 \underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
 $$
 
