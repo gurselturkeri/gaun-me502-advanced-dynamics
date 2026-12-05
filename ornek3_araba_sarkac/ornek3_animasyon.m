@@ -126,6 +126,27 @@ function sonuc = ornek3_animasyon(varargin)
     fprintf('Lagrange / Newton orani:  x: %s    th: %s\n', char(oran(1)), char(oran(2)));
     fprintf('Newton ile ayni mi?  : %s  (th denklemi sadece m2*l ile carpilmis)\n', string(ayni));
 
+    % --- th denklemi: Newton x m2*l = Lagrange,  Lagrange / m2*l = Newton ---
+    carpan = m2*l;
+    tN = children(expand(EOM_newton(2)));   tN = [tN{:}];   % Newton terimleri
+    tL = children(expand(EOM_lagrange(2))); tL = [tL{:}];   % Lagrange terimleri
+    fprintf('\n--- th denklemi: m2*l ile carpma / bolme ---\n');
+    fprintf('Newton   x m2*l, terim terim:\n');
+    for i = 1:numel(tN)
+        fprintf('   m2*l * (%s)  =  %s\n', char(tN(i)), char(simplify(carpan*tN(i))));
+    end
+    fprintf('   Newton x m2*l   : %s = 0\n', char(collect(expand(carpan*EOM_newton(2)), [XDD THDD])));
+    fprintf('   Lagrange        : %s = 0\n', char(collect(EOM_lagrange(2), [XDD THDD])));
+    fprintf('   Esit mi?        : %s\n', string(isAlways(expand(carpan*EOM_newton(2)) == expand(EOM_lagrange(2)))));
+    fprintf('Lagrange / m2*l, terim terim:\n');
+    for i = 1:numel(tL)
+        fprintf('   (%s) / (m2*l)  =  %s\n', char(tL(i)), char(simplify(tL(i)/carpan)));
+    end
+    fprintf('   Lagrange / m2*l : %s = 0\n', char(collect(expand(EOM_lagrange(2)/carpan), [XDD THDD])));
+    fprintf('   Newton          : %s = 0\n', char(collect(EOM_newton(2), [XDD THDD])));
+    fprintf('   Esit mi?        : %s\n', string(isAlways(expand(EOM_lagrange(2)/carpan) == expand(EOM_newton(2)))));
+    fprintf('   (m2*l ~= 0 ve sag taraf 0 oldugu icin carpma/bolme cozumu degistirmez)\n\n');
+
     % Newton'un fazladan verdigi: T ve N (ivmeler biliniyorsa)
     TN = solve([esitB.'*u == 0, esitA(2) == 0], [Tc, N]);
     fprintf('Cubuk kuvveti T      : %s\n', char(simplify(TN.T)));

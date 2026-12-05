@@ -356,7 +356,7 @@ $$
 
 1. Derives the Lagrange equations symbolically.
 2. Derives the Newton equations symbolically (the acceleration of $m_2$ from the rigid-body formula).
-3. Compares the two results term by term in a table and checks that they are equal.
+3. Compares the two results term by term in a table, shows the $\theta$ equation converted both ways (Newton $\times\, m_2 l$ = Lagrange, Lagrange $\div\, m_2 l$ = Newton) and checks that they are equal.
 4. Solves the equations with `ode45` and computes $T$ and $N$.
 5. Animates the system (cart, spring, pendulum, $F$ and $T$ arrows, $x(t)$ and $\theta(t)$ plots).
 
