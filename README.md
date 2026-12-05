@@ -285,6 +285,36 @@ There is no $\ddot x$ in this equation, because a horizontal acceleration cannot
 | $\ddot\theta$ | $l$ | $m_2 l^2$ | $m_2 l$ |
 | remaining | $g\sin\theta$ | $m_2 g l\sin\theta$ | $m_2 l$ |
 
+**Turning one $\theta$ equation into the other.** Multiply the Newton equation by $m_2 l$, term by term:
+
+$$
+m_2 l\cdot\left(l\ddot\theta + \ddot x\cos\theta + g\sin\theta\right)
+= m_2 l\cdot l\ddot\theta + m_2 l\cdot\ddot x\cos\theta + m_2 l\cdot g\sin\theta
+= m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta
+$$
+
+$$
+\underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
+\quad\xrightarrow{\;\times\, m_2 l\;}\quad
+\underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
+$$
+
+The other way, divide the Lagrange equation by $m_2 l$:
+
+$$
+\frac{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta}{m_2 l}
+= \frac{m_2 l^2}{m_2 l}\ddot\theta + \frac{m_2 l}{m_2 l}\ddot x\cos\theta + \frac{m_2 g l}{m_2 l}\sin\theta
+= l\ddot\theta + \ddot x\cos\theta + g\sin\theta
+$$
+
+$$
+\underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
+\quad\xrightarrow{\;\div\, m_2 l\;}\quad
+\underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
+$$
+
+Since $m_2 l \neq 0$ and the right-hand side is zero ($m_2 l\cdot 0 = 0$), multiplying or dividing does not change the solution: both forms give the same $\ddot\theta$ for the same $x$, $\theta$, $\ddot x$.
+
 - The $x$ equation is identical in both methods.
 - In the $\theta$ equation every term is scaled by the same factor $m_2 l$. Newton gives the tangential force balance of $m_2$ (units m/s²); Lagrange gives the moment balance about the pin (units N·m).
 - Physically the two results are the same and give the same $x(t)$ and $\theta(t)$.
