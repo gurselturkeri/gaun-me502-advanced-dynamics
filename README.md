@@ -65,12 +65,12 @@ $$
 #### 1.3 Energies and the Lagrangian
 
 $$
-T = \tfrac12 m_1\dot x^2 + \tfrac12 m_2 v_2^2
-= \tfrac12(m_1+m_2)\dot x^2 + \tfrac12 m_2\left(l^2\dot\theta^2 + 2l\dot x\dot\theta\cos\theta\right)
+T = \frac{1}{2} m_1\dot x^2 + \frac{1}{2} m_2 v_2^2
+= \frac{1}{2}(m_1+m_2)\dot x^2 + \frac{1}{2} m_2\left(l^2\dot\theta^2 + 2l\dot x\dot\theta\cos\theta\right)
 $$
 
 $$
-V = \tfrac12 kx^2 + m_2 g l(1-\cos\theta)
+V = \frac{1}{2} kx^2 + m_2 g l(1-\cos\theta)
 $$
 
 $$
@@ -139,28 +139,34 @@ $$
 
 #### 2.2 Acceleration of $m_2$ (rigid-body formula)
 
-Lecture notes *Dynamics of Rigid Body Kinematics*, slide 13:
+From the lecture notes (*Dynamics of Rigid Body Kinematics*, slide 13):
 
 $$
-\vec a = \vec a_o + \dot{\vec\omega}\times\vec r + \vec\omega\times(\vec\omega\times\vec r)
+\vec a_2 = \vec a_o + \dot{\vec\omega}\times\vec r + \vec\omega\times(\vec\omega\times\vec r)
 $$
 
-Here $\vec a_o = \ddot x\thinspace\hat\imath$ (the pin), $\vec\omega = \dot\theta\thinspace\hat k$, $\dot{\vec\omega} = \ddot\theta\thinspace\hat k$, and $\vec r = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$ (from the pin to $m_2$).
+| Term | Expression | Meaning |
+|---|---|---|
+| $\vec a_o$ | $\ddot x\thinspace\hat\imath$ | acceleration of the pin (cart) |
+| $\vec r$ | $l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$ | vector from the pin to $m_2$ |
+| $\vec\omega$ | $\dot\theta\thinspace\hat k$ | angular velocity of the rod |
+| $\dot{\vec\omega}$ | $\ddot\theta\thinspace\hat k$ | angular acceleration of the rod |
 
-Tangential term ($\hat k\times\hat\imath = \hat\jmath$, $\hat k\times\hat\jmath = -\hat\imath$):
+Using the cross products $\hat k\times\hat\imath = \hat\jmath$ and $\hat k\times\hat\jmath = -\hat\imath$:
 
 $$
-\dot{\vec\omega}\times\vec r = l\ddot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath)
+\dot{\vec\omega}\times\vec r = l\ddot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath) \qquad\text{(tangential)}
 $$
 
-Centripetal term (toward the pin):
-
 $$
-\vec\omega\times\vec r = l\dot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath), \qquad
-\vec\omega\times(\vec\omega\times\vec r) = l\dot\theta^2\thinspace(-\sin\theta\thinspace\hat\imath + \cos\theta\thinspace\hat\jmath)
+\vec\omega\times\vec r = l\dot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath)
 $$
 
-Sum:
+$$
+\vec\omega\times(\vec\omega\times\vec r) = l\dot\theta^2\thinspace(-\sin\theta\thinspace\hat\imath + \cos\theta\thinspace\hat\jmath) \qquad\text{(centripetal, toward the pin)}
+$$
+
+Summing all terms:
 
 $$
 \vec a_2 = \left(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta\right)\hat\imath +
@@ -169,8 +175,20 @@ $$
 
 Check: differentiating $\vec v_2$ with respect to time gives the same result.
 
+#### 2.3 Newton equations for each body
 
-#### 2.4 The $x$ equation: A1 + B1
+From the free-body diagrams in 2.1 (with rod tension $T$ acting along the rod):
+
+| Equation | Body, axis | $\sum F = m a$ |
+|---|---|---|
+| A1 | cart, $x$ | $F - kx + T\sin\theta = m_1\ddot x$ |
+| A2 | cart, $y$ | $N - m_1 g - T\cos\theta = 0$ |
+| B1 | pendulum, $x$ | $-T\sin\theta = m_2(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta)$ |
+| B2 | pendulum, $y$ | $T\cos\theta - m_2 g = m_2(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta)$ |
+
+Unknowns: $\ddot x$, $\ddot\theta$, $T$, $N$. Because the cart does not move vertically, A2 only gives the normal force $N$.
+
+#### 2.4 The $x$ equation: $(\text{A1}) + (\text{B1})$
 
 The $T\sin\theta$ terms cancel (internal force, action and reaction):
 
@@ -182,11 +200,11 @@ $$
 \boxed{(m_1+m_2)\ddot x + m_2 l\ddot\theta\cos\theta - m_2 l\dot\theta^2\sin\theta + kx = F}
 $$
 
-#### 2.5 The $\theta$ equation: B1 $\cdot\cos\theta$ + B2 $\cdot\sin\theta$
+#### 2.5 The $\theta$ equation: $(\text{B1})\cos\theta + (\text{B2})\sin\theta$
 
 $$
--T\sin\theta\cos\theta + T\cos\theta\sin\theta - m_2 g\sin\theta
-= m_2\left(\ddot x\cos\theta + l\ddot\theta\cos^2\theta - l\dot\theta^2\sin\theta\cos\theta + l\ddot\theta\sin^2\theta + l\dot\theta^2\sin\theta\cos\theta\right)
+-T\sin\theta\thinspace\cos\theta + T\cos\theta\thinspace\sin\theta - m_2 g\sin\theta
+= m_2\left(\ddot x\cos\theta + l\ddot\theta\cos^2\theta - l\dot\theta^2\sin\theta\thinspace\cos\theta + l\ddot\theta\sin^2\theta + l\dot\theta^2\sin\theta\thinspace\cos\theta\right)
 $$
 
 The $\dot\theta^2$ terms cancel and $\cos^2\theta + \sin^2\theta = 1$:
@@ -271,6 +289,7 @@ $$
 ### 5. MATLAB
 
 #### Parameters of simulation
+
 **Physical parameters**
 
 | Name | Symbol | Meaning | Default | Unit |
@@ -281,23 +300,23 @@ $$
 | `k` | $k$ | spring stiffness | 40 | N/m |
 | `g` | $g$ | gravitational acceleration | 9.81 | m/s² |
 
-**External force** $F(t) = F_0\sin(\omega t)$
+**External force:** $F(t) = F_0\sin(\omega t)$
 
 | Name | Symbol | Meaning | Default | Unit |
 |---|---|---|---|---|
 | `F0` | $F_0$ | force amplitude (0 = no force) | 5 | N |
 | `w` | $\omega$ | force frequency | 4 | rad/s |
 
-**Initial conditions and simulation** (the system starts at rest: $\dot x_0 = \dot\theta_0 = 0$)
+**Initial conditions and simulation** (the system starts at rest: $\dot x(0) = \dot\theta(0) = 0$)
 
 | Name | Symbol | Meaning | Default | Unit |
 |---|---|---|---|---|
 | `x0` | $x(0)$ | initial cart position | 0 | m |
 | `th0` | $\theta(0)$ | initial pendulum angle | 25 | deg |
-| `tEnd` | | simulation time | 12 | s |
+| `tEnd` | $t_{\text{end}}$ | simulation time | 12 | s |
 
 
 ### References
 
-- `notes/6_Bölüm 5_1 Lagrangian examples.pdf`, slides 5–11 (`1_merged.pdf` pp. 204–210)
-- `notes/4_Bölüm 4_1 Dynamics of Rigid Body Kinematics.pdf`, slides 13 and 22 (`1_merged.pdf` pp. 102 and 111)
+- Prof. Dr. S. Kapucu, *ME 502 Advanced Dynamics* lecture notes, *Chapter 5.1: Lagrangian Examples*, slides 5–11.
+- Prof. Dr. S. Kapucu, *ME 502 Advanced Dynamics* lecture notes, *Chapter 4.1: Dynamics of Rigid Body Kinematics*, slide 13.
