@@ -12,7 +12,8 @@ The MATLAB code was tested with R2025b; the symbolic derivations need the Symbol
 
 ```matlab
 cd example3_cart_pendulum
-example3_cart_pendulum
+example3_equations      % equations of motion: derivation and Newton-Lagrange comparison
+example3_simulation     % simulation and animation
 ```
 
 ---
@@ -352,26 +353,55 @@ $$
 
 ### 5. MATLAB
 
-[`example3_cart_pendulum/example3_cart_pendulum.m`](example3_cart_pendulum/example3_cart_pendulum.m):
+The MATLAB code is split into two files, so that the dynamics are not mixed with the simulation code:
+
+| File | Content |
+|---|---|
+| [`example3_equations.m`](example3_cart_pendulum/example3_equations.m) | **Only the dynamics.** Symbolic, no numbers, no plots. |
+| [`example3_simulation.m`](example3_cart_pendulum/example3_simulation.m) | **Only the simulation and animation.** Takes the equations from `example3_equations.m`. |
+
+**`example3_equations.m`**
 
 1. Derives the Lagrange equations symbolically.
 2. Derives the Newton equations symbolically (the acceleration of $m_2$ from the rigid-body formula).
 3. Compares the two results term by term in a table, shows the $\theta$ equation converted both ways (Newton $\times\, m_2 l$ = Lagrange, Lagrange $\div\, m_2 l$ = Newton) and checks that they are equal.
-4. Solves the equations with `ode45` and computes $T$ and $N$.
-5. Animates the system (cart, spring, pendulum, $F$ and $T$ arrows, $x(t)$ and $\theta(t)$ plots).
+4. Gives $T$ and $N$ (only Newton gives them).
+5. Solves the Newton equations and the Lagrange equations, each on its own, for $\ddot x$ and $\ddot\theta$, and returns them as numeric functions.
 
 ```matlab
-example3_cart_pendulum                       % default values
-example3_cart_pendulum('F0',0,'th0',60)      % no force, release from 60°
-example3_cart_pendulum('m1',5,'k',100)       % change cart mass and spring stiffness
-example3_cart_pendulum('speed',0.5)          % play at half speed
-example3_cart_pendulum('save',true)          % save example3_cart_pendulum.avi
-r = example3_cart_pendulum('show',false);    % compute only, return results
+example3_equations                 % derive and print everything
+eq = example3_equations(false);    % derive silently, return the results
 ```
 
-#### Parameters
+| Field of `eq` | Content |
+|---|---|
+| `EOM_newton`, `EOM_lagrange` | symbolic equations (`... = 0`), [$x$ equation; $\theta$ equation] |
+| `same` | `true` if the two methods give the same equations |
+| `T`, `N` | symbolic rod force and normal force |
+| `acc_newton`, `acc_lagrange` | function handles `acc(z, F, par)` → $[\ddot x;\ \ddot\theta]$, with `z = [x; th; xd; thd]`, `par = [m1 m2 l k g]` |
 
-Every parameter is given as a name–value pair, e.g. `example3_cart_pendulum('m2',2,'l',1)`. Parameters that are not given keep their default values.
+**`example3_simulation.m`**
+
+1. Gets the equations from `example3_equations.m`.
+2. Integrates the Newton equations and the Lagrange equations **separately** with `ode45` and prints the largest difference between them (0 for $x$, $\theta$, $\ddot x$, $\ddot\theta$).
+3. Computes $T$ and $N$ along the motion.
+4. Animates the system: cart, spring, pendulum, $F$ and $T$ arrows, $x(t)$ and $\theta(t)$, and $\ddot x(t)$, $\ddot\theta(t)$ of **both methods in different colors** (Newton: thick blue solid line, Lagrange: thin orange dashed line on top). The current value of each is written above the plot in the same color.
+
+```matlab
+example3_simulation                       % default values
+example3_simulation('F0',0,'th0',60)      % no force, release from 60°
+example3_simulation('m1',5,'k',100)       % change cart mass and spring stiffness
+example3_simulation('speed',0.5)          % play at half speed
+example3_simulation('save',true)          % save example3_simulation.avi
+r = example3_simulation('show',false);    % compute only, return results
+r = example3_simulation('print',true);    % also print the derivation
+```
+
+The two curves lie exactly on top of each other: the Lagrange $\theta$ equation is the Newton one multiplied by $m_2 l$, and multiplying an equation by a nonzero constant does not change the $\ddot x$, $\ddot\theta$ solved from it.
+
+#### Parameters of `example3_simulation`
+
+Every parameter is given as a name–value pair, e.g. `example3_simulation('m2',2,'l',1)`. Parameters that are not given keep their default values.
 
 **Physical parameters**
 
@@ -406,7 +436,8 @@ Every parameter is given as a name–value pair, e.g. `example3_cart_pendulum('m
 | `speed` | playback speed factor (0.5 = half speed) | 1 |
 | `show` | show the animation window | `true` |
 | `save` | save the animation as a video | `false` |
-| `file` | video file name | `'example3_cart_pendulum.avi'` |
+| `file` | video file name | `'example3_simulation.avi'` |
+| `print` | also print the derivation and comparison | `false` |
 
 **Returned structure** `r`
 
@@ -414,7 +445,10 @@ Every parameter is given as a name–value pair, e.g. `example3_cart_pendulum('m
 |---|---|
 | `t` | time vector [s] |
 | `x`, `xd` | cart position [m] and velocity [m/s] |
-| `th`, `thd` | pendulum angle [rad] and angular velocity [rad/s] |
+| `th`, `thd` | pendulum angle [rad] and angular velocity [rad/s] (Lagrange solution) |
+| `xdd_newton`, `thdd_newton` | $\ddot x$ [m/s²] and $\ddot\theta$ [rad/s²] from the Newton equations |
+| `xdd_lagrange`, `thdd_lagrange` | $\ddot x$ [m/s²] and $\ddot\theta$ [rad/s²] from the Lagrange equations |
+| `x_newton`, `th_newton` | $x$ and $\theta$ from the Newton equations |
 | `T` | rod force [N] |
 | `N` | normal force on the cart [N] |
 | `EOM` | symbolic equations of motion (Lagrange) |
