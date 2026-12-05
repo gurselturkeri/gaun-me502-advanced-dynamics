@@ -1,6 +1,6 @@
 # ME 502 Advanced Dynamics: homework and example solutions
 
-Solutions for ME 502 Advanced Dynamics (Gaziantep University, Dr. S. Kapucu). The solutions, with all equations, are in this file; MATLAB code and figures are in the matching folders.
+Solutions for ME 502 Advanced Dynamics (Gaziantep University, Prof. Dr. S. Kapucu). The solutions, with all equations, are in this file; MATLAB code and figures are in the matching folders.
 
 ## Contents
 
@@ -8,19 +8,11 @@ Solutions for ME 502 Advanced Dynamics (Gaziantep University, Dr. S. Kapucu). Th
 |---|---|---|---|
 | [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, MATLAB animation | [`example3_cart_pendulum`](example3_cart_pendulum/) |
 
-The MATLAB code was tested with R2025b; the symbolic derivations need the Symbolic Math Toolbox. Change to the folder and type the file name:
-
-```matlab
-cd example3_cart_pendulum
-example3_equations      % equations of motion: derivation and Newton-Lagrange comparison
-example3_simulation     % simulation and animation
-```
-
 ---
 
 ## Example 3: Spring cart and pendulum (Newton and Lagrange)
 
-ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Dr. S. Kapucu), Example 3, slides 5–11.
+ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Prof. Dr. S. Kapucu), Example 3, slides 5–11.
 
 ![Animation of Example 3](example3_cart_pendulum/figures/animation.gif)
 
@@ -28,15 +20,12 @@ ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Dr. S. Kapucu), E
 
 ### Problem
 
+![Example 3, slide 5 of the lecture notes](example3_cart_pendulum/figures/problem_slide5.png)
+
+*Lecture notes, Lagrangian examples, slide 5.*
+
 A cart of mass $m_1$ is attached to a wall by a spring of stiffness $k$ and moves on a frictionless rail. A horizontal force $F(t)$ acts on the cart. A pendulum of mass $m_2$ hangs from a pin on the cart on a massless rod of length $l$. Wheel inertia is neglected.
 
-```
-   wall --[ k ]-- [ cart m1 ] --> F(t)      (frictionless rail)
-                       |\
-                       | \  l
-                       |θ \
-                           o m2
-```
 
 The system has 2 degrees of freedom. Generalized coordinates:
 
@@ -44,20 +33,6 @@ The system has 2 degrees of freedom. Generalized coordinates:
 - $\theta$: angle of the pendulum from the vertical (positive to the right)
 
 Axes: $x$ to the right ($\hat\imath$), $y$ up ($\hat\jmath$), $\hat k$ out of the page.
-
-### Result (both methods give this)
-
-$$
-(m_1+m_2)\ddot x + m_2 l\ddot\theta\cos\theta - m_2 l\dot\theta^2\sin\theta + kx = F
-$$
-
-$$
-l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0
-\qquad\Longleftrightarrow\qquad
-m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0
-$$
-
-The two forms of the second equation are the same equation; the right one is $m_2 l$ times the left one.
 
 ---
 
@@ -157,17 +132,10 @@ $$
 
 #### 2.1 Free-body diagrams
 
-**Cart ($m_1$):** $F$ to the right, spring force $kx$ to the left, weight $m_1 g$ down, normal force $N$ up. The rod pulls the cart toward the pendulum:
+![Free-body diagrams of the cart and the pendulum bob](example3_cart_pendulum/figures/free_body_diagrams.png)
 
-$$
-\vec T_{cart} = T(\sin\theta\,\hat\imath - \cos\theta\,\hat\jmath)
-$$
+*Left: cart ($m_1$), $N = N_1 + N_2$. Right: pendulum bob ($m_2$), with the unit vectors $\hat e_\theta$ (normal to the rod) and $\hat e_r$ (along the rod, away from the pin).*
 
-**Pendulum bob ($m_2$):** rod force toward the pin, weight down:
-
-$$
-\vec T = T(-\sin\theta\,\hat\imath + \cos\theta\,\hat\jmath), \qquad \vec W_2 = -m_2 g\,\hat\jmath
-$$
 
 #### 2.2 Acceleration of $m_2$ (rigid-body formula)
 
@@ -198,16 +166,6 @@ $$
 
 Check: differentiating $\vec v_2$ with respect to time gives the same result.
 
-#### 2.3 The four Newton equations
-
-| Equation | Body, axis | Equation |
-|---|---|---|
-| A1 | cart, $x$ | $F - kx + T\sin\theta = m_1\ddot x$ |
-| A2 | cart, $y$ | $N - m_1 g - T\cos\theta = 0$ |
-| B1 | pendulum, $x$ | $-T\sin\theta = m_2(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta)$ |
-| B2 | pendulum, $y$ | $T\cos\theta - m_2 g = m_2(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta)$ |
-
-Unknowns: $\ddot x$, $\ddot\theta$, $T$, $N$. The right side of A2 is zero because the cart does not move vertically; this equation only gives $N$.
 
 #### 2.4 The $x$ equation: A1 + B1
 
@@ -222,8 +180,6 @@ $$
 $$
 
 #### 2.5 The $\theta$ equation: B1 $\cdot\cos\theta$ + B2 $\cdot\sin\theta$
-
-This combination projects the equation of $m_2$ onto the direction perpendicular to the rod ($\hat e_\theta = \cos\theta\,\hat\imath + \sin\theta\,\hat\jmath$). $T$ acts along the rod, so it drops out:
 
 $$
 -T\sin\theta\cos\theta + T\cos\theta\sin\theta - m_2 g\sin\theta
@@ -242,31 +198,6 @@ $$
 \boxed{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}
 $$
 
-| Term | Meaning |
-|---|---|
-| $l\ddot\theta$ | tangential acceleration of $m_2$ about the pin |
-| $\ddot x\cos\theta$ | tangential component of the pin (cart) acceleration; this is how $F$ affects $\theta$ |
-| $g\sin\theta$ | tangential component of gravity |
-
-Multiplying by $\cos\theta$ and $\sin\theta$ and adding does not change the result. It is a rotation of axes: the determinant of the transformation is $\cos^2\theta + \sin^2\theta = 1$, so it can be undone for every $\theta$.
-
-#### 2.6 What Newton gives in addition: $T$ and $N$
-
-Projecting B1 and B2 onto the rod direction:
-
-$$
-T = m_2\left(g\cos\theta + l\dot\theta^2 - \ddot x\sin\theta\right)
-$$
-
-Combining A2 and B2 (or writing the $y$ equation of the whole system):
-
-$$
-N - m_1 g - m_2 g = m_2\,a_{2y}
-\;\Rightarrow\;
-N = (m_1+m_2)g + m_2\left(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta\right)
-$$
-
-There is no $\ddot x$ in this equation, because a horizontal acceleration cannot enter the $y$ equation. Check: with the pendulum at rest hanging straight down, $N = (m_1+m_2)g$.
 
 ---
 
@@ -316,22 +247,9 @@ $$
 \underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
 $$
 
-Since $m_2 l \neq 0$ and the right-hand side is zero ($m_2 l\cdot 0 = 0$), multiplying or dividing does not change the solution: both forms give the same $\ddot\theta$ for the same $x$, $\theta$, $\ddot x$.
 
-- The $x$ equation is identical in both methods.
-- In the $\theta$ equation every term is scaled by the same factor $m_2 l$. Newton gives the tangential force balance of $m_2$ (units m/s²); Lagrange gives the moment balance about the pin (units N·m).
-- Physically the two results are the same and give the same $x(t)$ and $\theta(t)$.
 
-| Topic | Lagrange | Newton |
-|---|---|---|
-| What is written | $T$ and $V$ (scalars) | $\sum\vec F = m\vec a$ for each body |
-| Acceleration | not needed, $v_2^2$ is enough | $\vec a_2$ is needed |
-| Unknowns | 2 ($\ddot x$, $\ddot\theta$) | 4 ($\ddot x$, $\ddot\theta$, $T$, $N$) |
-| Internal forces | do not appear | $T$ and $N$ are found |
-
----
-
-### 4. Matrix form and the sign error on slide 11
+### 4. Matrix form
 
 $$
 \begin{bmatrix} m_1+m_2 & m_2 l\cos\theta \\ m_2 l\cos\theta & m_2 l^2 \end{bmatrix}
@@ -345,67 +263,11 @@ $$
 \begin{bmatrix} F \\ 0\end{bmatrix}
 $$
 
-> **Note:** On slide 11 the entry of the second matrix is written as $+m_2 l\sin\theta$. The correct entry is $-m_2 l\sin\theta$. The scalar equation on the same slide is correct.
-
-$$
-\det M = m_2 l^2\left(m_1 + m_2\sin^2\theta\right) > 0
-$$
-
 ---
 
 ### 5. MATLAB
 
-The MATLAB code is split into two files, so that the dynamics are not mixed with the simulation code:
-
-| File | Content |
-|---|---|
-| [`example3_equations.m`](example3_cart_pendulum/example3_equations.m) | **Only the dynamics.** Symbolic, no numbers, no plots. |
-| [`example3_simulation.m`](example3_cart_pendulum/example3_simulation.m) | **Only the simulation and animation.** Takes the equations from `example3_equations.m`. |
-
-**`example3_equations.m`**
-
-1. Derives the Lagrange equations symbolically.
-2. Derives the Newton equations symbolically (the acceleration of $m_2$ from the rigid-body formula).
-3. Compares the two results term by term in a table, shows the $\theta$ equation converted both ways (Newton $\times\, m_2 l$ = Lagrange, Lagrange $\div\, m_2 l$ = Newton) and checks that they are equal.
-4. Gives $T$ and $N$ (only Newton gives them).
-5. Solves the Newton equations and the Lagrange equations, each on its own, for $\ddot x$ and $\ddot\theta$, and returns them as numeric functions.
-
-```matlab
-example3_equations                 % derive and print everything
-eq = example3_equations(false);    % derive silently, return the results
-```
-
-| Field of `eq` | Content |
-|---|---|
-| `EOM_newton`, `EOM_lagrange` | symbolic equations (`... = 0`), [$x$ equation; $\theta$ equation] |
-| `same` | `true` if the two methods give the same equations |
-| `T`, `N` | symbolic rod force and normal force |
-| `acc_newton`, `acc_lagrange` | function handles `acc(z, F, par)` → $[\ddot x;\ \ddot\theta]$, with `z = [x; th; xd; thd]`, `par = [m1 m2 l k g]` |
-
-**`example3_simulation.m`**
-
-1. Gets the equations from `example3_equations.m`.
-2. Integrates the Newton equations and the Lagrange equations **separately** with `ode45` and prints the largest difference between them (0 for $x$, $\theta$, $\ddot x$, $\ddot\theta$).
-3. Computes $T$ and $N$ along the motion.
-4. Animates the system: cart, spring, pendulum, $F$ and $T$ arrows, $x(t)$ and $\theta(t)$, and $\ddot x(t)$, $\ddot\theta(t)$ of **both methods in different colors** (Newton: thick blue solid line, Lagrange: thin orange dashed line on top). The current value of each is written above the plot in the same color.
-
-```matlab
-example3_simulation                       % default values
-example3_simulation('F0',0,'th0',60)      % no force, release from 60°
-example3_simulation('m1',5,'k',100)       % change cart mass and spring stiffness
-example3_simulation('speed',0.5)          % play at half speed
-example3_simulation('save',true)          % save example3_simulation.avi
-r = example3_simulation('show',false);    % compute only, return results
-r = example3_simulation('print',true);    % also print the derivation
-example3_simulation('gif','anim.gif','fps',15)  % save the animation as a GIF
-```
-
-The two curves lie exactly on top of each other: the Lagrange $\theta$ equation is the Newton one multiplied by $m_2 l$, and multiplying an equation by a nonzero constant does not change the $\ddot x$, $\ddot\theta$ solved from it.
-
-#### Parameters of `example3_simulation`
-
-Every parameter is given as a name–value pair, e.g. `example3_simulation('m2',2,'l',1)`. Parameters that are not given keep their default values.
-
+#### Parameters of simulation
 **Physical parameters**
 
 | Name | Symbol | Meaning | Default | Unit |
@@ -431,36 +293,6 @@ Every parameter is given as a name–value pair, e.g. `example3_simulation('m2',
 | `th0` | $\theta(0)$ | initial pendulum angle | 25 | deg |
 | `tEnd` | | simulation time | 12 | s |
 
-**Animation and output**
-
-| Name | Meaning | Default |
-|---|---|---|
-| `fps` | animation frame rate [frames/s] | 30 |
-| `speed` | playback speed factor (0.5 = half speed) | 1 |
-| `show` | show the animation window | `true` |
-| `save` | save the animation as a video | `false` |
-| `file` | video file name | `'example3_simulation.avi'` |
-| `print` | also print the derivation and comparison | `false` |
-| `gif` | GIF file name to save the animation (`''` = no GIF) | `''` |
-
-**Returned structure** `r`
-
-| Field | Content |
-|---|---|
-| `t` | time vector [s] |
-| `x`, `xd` | cart position [m] and velocity [m/s] |
-| `th`, `thd` | pendulum angle [rad] and angular velocity [rad/s] (Lagrange solution) |
-| `xdd_newton`, `thdd_newton` | $\ddot x$ [m/s²] and $\ddot\theta$ [rad/s²] from the Newton equations |
-| `xdd_lagrange`, `thdd_lagrange` | $\ddot x$ [m/s²] and $\ddot\theta$ [rad/s²] from the Lagrange equations |
-| `x_newton`, `th_newton` | $x$ and $\theta$ from the Newton equations |
-| `T` | rod force [N] |
-| `N` | normal force on the cart [N] |
-| `EOM` | symbolic equations of motion (Lagrange) |
-| `same_as_newton` | `true` if the Newton and Lagrange equations were shown to be equal |
-
-Record the video in MATLAB with a display. In `matlab -batch` mode some frames can show broken, dashed-looking lines.
-
-[`example3_cart_pendulum/example3_solution_page_tr.html`](example3_cart_pendulum/example3_solution_page_tr.html): an interactive web page of the same solution, with a simulation (opens in a browser; the page is in Turkish).
 
 ### References
 
