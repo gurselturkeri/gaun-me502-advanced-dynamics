@@ -1,7 +1,7 @@
-# Örnek 3: Yaylı araba ve sarkaç
+# Example 3: Spring cart and pendulum
 
-Çözüm (Newton ve Lagrange, denklemleriyle) ana [README](../README.md#örnek-3-yaylı-araba-ve-sarkaç-newton-ve-lagrange) dosyasında.
+The solution (Newton and Lagrange, with all equations) is in the main [README](../README.md#example-3-spring-cart-and-pendulum-newton-and-lagrange).
 
-- `ornek3_animasyon.m`: sembolik türetim, Newton–Lagrange karşılaştırması, ode45 çözümü ve animasyon
-- `ornek3_cozum_sayfasi.html`: etkileşimli çözüm sayfası
-- `sekiller/`: şekiller
+- `ornek3_animasyon.m`: symbolic derivation, Newton–Lagrange comparison, `ode45` solution and animation
+- `ornek3_cozum_sayfasi.html`: interactive solution page (in Turkish)
+- `sekiller/`: figures
