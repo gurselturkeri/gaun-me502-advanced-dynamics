@@ -16,7 +16,7 @@ ME 502 Advanced Dynamics, lecture notes *Lagrangian examples* (Prof. Dr. S. Kapu
 
 ![Animation of Example 3](example3_cart_pendulum/figures/animation.gif)
 
-*Simulation with the default parameters (first 10 s). Bottom: $\ddot x$ and $\ddot\theta$ from the Newton equations (blue) and the Lagrange equations (orange, dashed) lie on top of each other.*
+*Simulation with the default parameters (first 10 s). Bottom:* $\ddot x$ *and* $\ddot\theta$ *from the Newton equations (blue) and the Lagrange equations (orange, dashed) lie on top of each other.*
 
 ### Problem
 
@@ -41,20 +41,20 @@ Axes: $x$ to the right ($\hat\imath$), $y$ up ($\hat\jmath$), $\hat k$ out of th
 #### 1.1 Positions
 
 $$
-\vec r_1 = x\,\hat\imath \qquad\text{(cart, pin)}
+\vec r_1 = x\thinspace\hat\imath \qquad\text{(cart, pin)}
 $$
 
 $$
-\vec r_2 = (x + l\sin\theta)\,\hat\imath - l\cos\theta\,\hat\jmath \qquad\text{(pendulum bob)}
+\vec r_2 = (x + l\sin\theta)\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath \qquad\text{(pendulum bob)}
 $$
 
-The vector from the pin to $m_2$ is $\vec r_{2/pin} = l\sin\theta\,\hat\imath - l\cos\theta\,\hat\jmath$. Because the angle is measured from the vertical, the horizontal component uses $\sin$ and the vertical component uses $\cos$. The vertical component is negative because $m_2$ is below the pin.
+The vector from the pin to $m_2$ is $\vec r_{2/pin} = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$. Because the angle is measured from the vertical, the horizontal component uses $\sin$ and the vertical component uses $\cos$. The vertical component is negative because $m_2$ is below the pin.
 
 #### 1.2 Velocities (chain rule)
 
 $$
-\vec v_1 = \dot x\,\hat\imath, \qquad
-\vec v_2 = (\dot x + l\dot\theta\cos\theta)\,\hat\imath + l\dot\theta\sin\theta\,\hat\jmath
+\vec v_1 = \dot x\thinspace\hat\imath, \qquad
+\vec v_2 = (\dot x + l\dot\theta\cos\theta)\thinspace\hat\imath + l\dot\theta\sin\theta\thinspace\hat\jmath
 $$
 
 $$
@@ -84,11 +84,11 @@ The cart's height does not change, so the potential energy of $m_1 g$ is constan
 The spring and gravity are in $V$. The only nonconservative force left is $F$, acting on the cart in the $\hat\imath$ direction:
 
 $$
-Q_x = F\,\hat\imath\cdot\frac{\partial\vec r_1}{\partial x} = F, \qquad
-Q_\theta = F\,\hat\imath\cdot\frac{\partial\vec r_1}{\partial\theta} = 0
+Q_x = F\thinspace\hat\imath\cdot\frac{\partial\vec r_1}{\partial x} = F, \qquad
+Q_\theta = F\thinspace\hat\imath\cdot\frac{\partial\vec r_1}{\partial\theta} = 0
 $$
 
-The normal force $N$ is perpendicular to $\delta\vec r_1 = \delta x\,\hat\imath$, so it does no work and does not enter the equations.
+The normal force $N$ is perpendicular to $\delta\vec r_1 = \delta x\thinspace\hat\imath$, so it does no work and does not enter the equations.
 
 #### 1.5 The $x$ equation
 
@@ -104,7 +104,7 @@ $$
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial\dot x} - \frac{\partial L}{\partial x} = Q_x
-\;\Rightarrow\;
+\thickspace\Rightarrow\thickspace
 \boxed{(m_1+m_2)\ddot x + m_2 l\ddot\theta\cos\theta - m_2 l\dot\theta^2\sin\theta + kx = F}
 $$
 
@@ -134,7 +134,7 @@ $$
 
 ![Free-body diagrams of the cart and the pendulum bob](example3_cart_pendulum/figures/free_body_diagrams.png)
 
-*Left: cart ($m_1$), $N = N_1 + N_2$. Right: pendulum bob ($m_2$), with the unit vectors $\hat e_\theta$ (normal to the rod) and $\hat e_r$ (along the rod, away from the pin).*
+*Left: cart* ($m_1$), $N = N_1 + N_2$. *Right: pendulum bob* ($m_2$), *with the unit vectors* $\hat e_\theta$ *(normal to the rod) and* $\hat e_r$ *(along the rod, away from the pin).*
 
 
 #### 2.2 Acceleration of $m_2$ (rigid-body formula)
@@ -142,26 +142,26 @@ $$
 Lecture notes *Dynamics of Rigid Body Kinematics*, slide 13:
 $\vec a = \vec a_o + \dot{\vec\omega}\times\vec r + \vec\omega\times(\vec\omega\times\vec r)$.
 
-Here $\vec a_o = \ddot x\,\hat\imath$ (the pin), $\vec\omega = \dot\theta\,\hat k$, $\dot{\vec\omega} = \ddot\theta\,\hat k$, and $\vec r = l\sin\theta\,\hat\imath - l\cos\theta\,\hat\jmath$ (from the pin to $m_2$).
+Here $\vec a_o = \ddot x\thinspace\hat\imath$ (the pin), $\vec\omega = \dot\theta\thinspace\hat k$, $\dot{\vec\omega} = \ddot\theta\thinspace\hat k$, and $\vec r = l\sin\theta\thinspace\hat\imath - l\cos\theta\thinspace\hat\jmath$ (from the pin to $m_2$).
 
 Tangential term ($\hat k\times\hat\imath = \hat\jmath$, $\hat k\times\hat\jmath = -\hat\imath$):
 
 $$
-\dot{\vec\omega}\times\vec r = l\ddot\theta\,(\cos\theta\,\hat\imath + \sin\theta\,\hat\jmath)
+\dot{\vec\omega}\times\vec r = l\ddot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath)
 $$
 
 Centripetal term (toward the pin):
 
 $$
-\vec\omega\times\vec r = l\dot\theta\,(\cos\theta\,\hat\imath + \sin\theta\,\hat\jmath), \qquad
-\vec\omega\times(\vec\omega\times\vec r) = l\dot\theta^2\,(-\sin\theta\,\hat\imath + \cos\theta\,\hat\jmath)
+\vec\omega\times\vec r = l\dot\theta\thinspace(\cos\theta\thinspace\hat\imath + \sin\theta\thinspace\hat\jmath), \qquad
+\vec\omega\times(\vec\omega\times\vec r) = l\dot\theta^2\thinspace(-\sin\theta\thinspace\hat\imath + \cos\theta\thinspace\hat\jmath)
 $$
 
 Sum:
 
 $$
 \vec a_2 = \left(\ddot x + l\ddot\theta\cos\theta - l\dot\theta^2\sin\theta\right)\hat\imath
-+ \left(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta\right)\hat\jmath
+\quad + \left(l\ddot\theta\sin\theta + l\dot\theta^2\cos\theta\right)\hat\jmath
 $$
 
 Check: differentiating $\vec v_2$ with respect to time gives the same result.
@@ -229,7 +229,7 @@ $$
 
 $$
 \underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
-\quad\xrightarrow{\;\times\, m_2 l\;}\quad
+\quad\xrightarrow{\thickspace\times\thinspace m_2 l\thickspace}\quad
 \underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
 $$
 
@@ -243,7 +243,7 @@ $$
 
 $$
 \underbrace{m_2 l^2\ddot\theta + m_2 l\ddot x\cos\theta + m_2 g l\sin\theta = 0}_{\text{Lagrange}}
-\quad\xrightarrow{\;\div\, m_2 l\;}\quad
+\quad\xrightarrow{\thickspace\div\thinspace m_2 l\thickspace}\quad
 \underbrace{l\ddot\theta + \ddot x\cos\theta + g\sin\theta = 0}_{\text{Newton}}
 $$
 
@@ -251,7 +251,7 @@ $$
 
 ### 4. Matrix form
 
-$$
+```math
 \begin{bmatrix} m_1+m_2 & m_2 l\cos\theta \\ m_2 l\cos\theta & m_2 l^2 \end{bmatrix}
 \begin{bmatrix}\ddot x\\ \ddot\theta\end{bmatrix}
 +
@@ -261,7 +261,7 @@ $$
 \begin{bmatrix} kx \\ m_2 g l\sin\theta\end{bmatrix}
 =
 \begin{bmatrix} F \\ 0\end{bmatrix}
-$$
+```
 
 ---
 
