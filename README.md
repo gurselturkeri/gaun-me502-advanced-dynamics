@@ -1,4 +1,4 @@
-# ME 502 Advanced Dynamics: homework and example solutions
+# ME 502 Advanced Dynamics
 
 Solutions for ME 502 Advanced Dynamics (Gaziantep University, Prof. Dr. S. Kapucu). The equations of motion are in this file; MATLAB code and figures are in the matching folders.
 
