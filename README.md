@@ -116,7 +116,7 @@ F = -\mathbf K(\mathbf x - \mathbf x_{\text{ref}}) + k\thinspace x_{\text{ref}},
 \mathbf K = \texttt{lqr}(\mathbf A, \mathbf B, \mathbf Q, R)
 $$
 
-The term $k\thinspace x_{\text{ref}}$ holds the cart against the spring at the target.
+The term $k\thinspace x_{\text{ref}}$ holds the cart against the spring at the target. LQR design follows Ogata, *Modern Control Engineering*, Section 10-8 (see [References](#references)).
 
 | | Value |
 |---|---|
@@ -126,7 +126,6 @@ The term $k\thinspace x_{\text{ref}}$ holds the cart against the spring at the t
 | Swing settles ($\lvert\theta\rvert < 1^\circ$) | about 3.4 s |
 | Largest force | 33.5 N |
 
-Code: [`example3_lqr.m`](example3_cart_pendulum/example3_lqr.m) (design and plots), [`example3_lqr_gif.m`](example3_cart_pendulum/example3_lqr_gif.m) (the GIF above).
 
 ---
 
@@ -164,3 +163,5 @@ Code: [`example3_lqr.m`](example3_cart_pendulum/example3_lqr.m) (design and plot
 
 - Prof. Dr. S. Kapucu, *ME 502 Advanced Dynamics* lecture notes, *Chapter 5.1: Lagrangian Examples*, slides 5–11.
 - Dr. M. E. Kütük, *ME 523 Advanced Control System Analysis & Design* lecture notes, *Chapter 3: Modeling in the Time Domain* (state-space representation).
+- K. Ogata, *Modern Control Engineering*, 5th ed., Prentice Hall, 2010, *Chapter 10: Control Systems Design in State Space*, Section 10-8 *Quadratic Optimal Regulator Systems* (LQR, Riccati equation).
+- MathWorks, [`lqr`: Linear-Quadratic Regulator (LQR) design](https://www.mathworks.com/help/control/ref/lti.lqr.html), Control System Toolbox documentation.
