@@ -7,6 +7,7 @@ Solutions for ME 502 Advanced Dynamics (Gaziantep University, Prof. Dr. S. Kapuc
 | Section | Topic | Methods | Folder |
 |---|---|---|---|
 | [Example 3](#example-3-spring-cart-and-pendulum-newton-and-lagrange) | Spring cart + pendulum (Lagrangian examples) | Newton, Lagrange, state space, LQR control, MATLAB animation | [`example3_cart_pendulum`](example3_cart_pendulum/) |
+| [HW10](#hw10-spring-block-and-pendulum-hamilton-and-lagrange) | Spring block + pendulum | Hamilton, Lagrange, MATLAB animation | [`hw10_spring_block_pendulum`](hw10_spring_block_pendulum/) |
 
 ---
 
@@ -165,3 +166,96 @@ The term $k\thinspace x_{\text{ref}}$ holds the cart against the spring at the t
 - Dr. M. E. Kütük, *ME 523 Advanced Control System Analysis & Design* lecture notes, *Chapter 3: Modeling in the Time Domain* (state-space representation).
 - K. Ogata, *Modern Control Engineering*, 5th ed., Prentice Hall, 2010, *Chapter 10: Control Systems Design in State Space*, Section 10-8 *Quadratic Optimal Regulator Systems* (LQR, Riccati equation).
 - MathWorks, [`lqr`: Linear-Quadratic Regulator (LQR) design](https://www.mathworks.com/help/control/ref/lti.lqr.html), Control System Toolbox documentation.
+
+---
+
+## HW10: Spring block and pendulum (Hamilton and Lagrange)
+
+*Derive the equations of motion of the system given in the figure using Hamilton's principle.* The Lagrange solution is given as well.
+
+![HW10 figure](hw10_spring_block_pendulum/figures/problem.png)
+
+![Animation of HW10](hw10_spring_block_pendulum/figures/animation.gif)
+
+Coordinates (2 degrees of freedom, holonomic system with independent coordinates, so no Lagrange multipliers):
+
+- $y$: downward displacement of the block from the unstretched spring position
+- $\theta$: angle of the pendulum from the vertical
+
+The rod is massless, the block moves only vertically, and there is no friction.
+
+### Kinematics and energy
+
+Position of the mass $m$ ($x$ to the right, $Y$ downwards):
+
+$$
+x_m = l\sin\theta, \qquad Y_m = y + l\cos\theta
+$$
+
+$$
+v_m^2 = \dot x_m^2 + \dot Y_m^2 = \dot y^2 - 2 l\dot y\dot\theta\sin\theta + l^2\dot\theta^2
+$$
+
+$$
+T = \tfrac12 (M+m)\dot y^2 - m l\dot y\dot\theta\sin\theta + \tfrac12 m l^2\dot\theta^2
+$$
+
+Datum: the horizontal line through the pivot when $y = 0$.
+
+$$
+V = \tfrac12 K y^2 - M g y - m g (y + l\cos\theta)
+$$
+
+### Solution 1: Hamilton's principle
+
+$$
+\delta\int_{t_1}^{t_2} (T - V)\,dt = 0, \qquad \delta y = \delta\theta = 0 \text{ at } t_1, t_2
+$$
+
+Variations:
+
+$$
+\delta T = \left[(M+m)\dot y - m l\dot\theta\sin\theta\right]\delta\dot y + \left[m l^2\dot\theta - m l\dot y\sin\theta\right]\delta\dot\theta - m l\dot y\dot\theta\cos\theta\,\delta\theta
+$$
+
+$$
+\delta V = \left[K y - (M+m) g\right]\delta y + m g l\sin\theta\,\delta\theta
+$$
+
+Integrating the $\delta\dot y$ and $\delta\dot\theta$ terms by parts (the boundary terms vanish):
+
+$$
+\int_{t_1}^{t_2}\Big\lbrace -\big[(M+m)\ddot y - m l\ddot\theta\sin\theta - m l\dot\theta^2\cos\theta + K y - (M+m) g\big]\delta y - \big[m l^2\ddot\theta - m l\ddot y\sin\theta + m g l\sin\theta\big]\delta\theta \Big\rbrace dt = 0
+$$
+
+$\delta y$ and $\delta\theta$ are independent and arbitrary, so both brackets are zero.
+
+### Solution 2: Lagrange's equation
+
+With $L = T - V$ and no nonconservative forces, $\frac{d}{dt}\left(\frac{\partial L}{\partial\dot q}\right) - \frac{\partial L}{\partial q} = 0$.
+
+For $q = y$:
+
+$$
+\frac{\partial L}{\partial\dot y} = (M+m)\dot y - m l\dot\theta\sin\theta, \qquad \frac{\partial L}{\partial y} = -K y + (M+m) g
+$$
+
+For $q = \theta$:
+
+$$
+\frac{\partial L}{\partial\dot\theta} = m l^2\dot\theta - m l\dot y\sin\theta, \qquad \frac{\partial L}{\partial\theta} = -m l\dot y\dot\theta\cos\theta - m g l\sin\theta
+$$
+
+### Equations of motion
+
+Both methods give the same two coupled equations:
+
+$$
+\boxed{(M+m)\ddot y - m l\left(\ddot\theta\sin\theta + \dot\theta^2\cos\theta\right) + K y - (M+m) g = 0}
+$$
+
+$$
+\boxed{l\ddot\theta - \ddot y\sin\theta + g\sin\theta = 0}
+$$
+
+Code: [`hw10_spring_block_pendulum`](hw10_spring_block_pendulum/).
